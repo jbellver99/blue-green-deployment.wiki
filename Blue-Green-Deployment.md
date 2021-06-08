@@ -79,3 +79,4 @@ You should end up with something similar to this:
 6. Skip the `Register Targets` section.
 7. In the `Review` section click on the `Create` button.
 
+## Step 3: Creating the ECS service
