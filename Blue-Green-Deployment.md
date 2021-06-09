@@ -1,19 +1,20 @@
 # High level explanation
 ## What are blue/green deployments?
-Blue/green deployments are a type of immutable deployment used to deploy software updates with less risk by creating two separate environments, blue and green. "Blue" is the current running version of your application and "green" is the new version of your application which you will deploy.
+Blue/green deployment is a technique for releasing applications by shifting traffic between two identical environments running different versions of the application. This type of deployments are used to deploy software updates with less risk by creating two separate environments, blue and green. Where “Blue” is the current running version of your application and “Green” is the new version of your application which you will deploy. 
 
-This kind of deployment gives you an opportunity to test features in the green environment without impacting the current running version of your application. When you are satisfied that the green version is working properly, you can gradually reroute the traffic from the old blue environment to the new green environment by modifying DNS. By following this method, you can update and roll back features with near zero downtime.
+The par excellence way to reduce the downtime of the services in a deployment, is that at the time of deployment, another different service/environment (Green) is created, keeping the previous environment/service (Blue) for the real users and this new environment/service (Green) is used to test its correct operation. Once it has been validated, you can gradually reroute the traffic, so the traffic of real users could be redirected to this new environment/service, becoming the valid one (Blue) with near zero downtime, removing the old one and leaving the environment/service (Green) empty while waiting for a new deployment. 
 
 ![](https://d2908q01vomqb2.cloudfront.net/1b6453892473a467d07372d45eb05abc2031647a/2017/06/30/0617_bluegreenecs_1-245x300.png)
 
 ## Why do we need a blue/green deployment?
-We want to implement a blue/green deployment in order to have a zero downtime every time our application is updated. We will be using images inside a container which represent different versions of our application, what needs to be achieved is to change from the first version of our app into the second one without loosing any request. For example, we have appA running (blue) and appB which would be in testing (green), whenever our appB is ready for launching we should be able to change our load balancer to point at appB and start running this new version (blue) with a nearly zero downtime so that nobody notices that the application has been down.
+Our objective is to achieve a zero downtime every time our application is updated, this means that when changing from one version of our app into another version we do not lose any request. This is possible with a blue/green deployment as we can have an environment where our application is currently running and another environment where the testing of the new version is done, and whenever this new version is ready just reroute the traffic from one environment to the other. 
 
-With AWS, we can operationalize our blue/green deployments by using an Amazon ECS, an Application Load Balancer and target groups.
-
+For example, imagine that we are using images inside a container which represent different version of our application (appA, appB), we would have our appA running (Blue) and appB in testing (Green), and whenever our appB is ready for launching we should be able to change our load balancer to point at appB and start running this new version (Blue) with a nearly zero downtime so nobody notices that the application has been down.  
 
 # The solution
-We are now going to explain how the blue/green deployment can be configured in order to meet our needs.
+In this section we will take a look at the tools that AWS provides us in order to create our blue/green deployment. With AWS we can operationalize our blue/green deployments by using an Amazon ECS, an Application Load Balancer and target groups. 
+
+Amazon ECS has integrated blue/green deployments into the Amazon ECS Console Service Creation Wizard. We will be creating services with blue/green deployment types, and use CodeDeploy to route and deploy traffic in the Amazon ECS cluster when an update in the service is done. 
 
 ## Prerequisites
 * Docker installed
@@ -79,4 +80,7 @@ You should end up with something similar to this:
 6. Skip the `Register Targets` section.
 7. In the `Review` section click on the `Create` button.
 
-## Step 3: Creating the ECS service
+## Step 3: Creating the ECS task definition
+Navigate into the `ECS` service and click on the `Task Definitions` section.
+
+1. Click on the `Create new Task Definition` button.
