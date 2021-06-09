@@ -78,9 +78,18 @@ You should end up with something similar to this:
 ![](https://user-images.githubusercontent.com/83341103/121169890-c8680380-c854-11eb-93ca-49e29d1c4928.PNG)
 
 6. Skip the `Register Targets` section.
+
 7. In the `Review` section click on the `Create` button.
 
 ## Step 3: Creating the ECS task definition
 Navigate into the `ECS` service and click on the `Task Definitions` section.
 
 1. Click on the `Create new Task Definition` button.
+
+2. Choose `FARGATE` and click on the `next step` button.
+
+3. 
+
+## Step 4: Creating the ECS service
+
+## Step 5: Updating the ECS service to the new version
